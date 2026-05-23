@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ДивитоТранс — грузоперевозки по всей России. Калькулятор стоимости с расчётом по карте, отслеживание заявок, GPS-мониторинг 24/7. Более 15 лет на рынке." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>ДивитоТранс — Грузоперевозки по всей России</title>
+ 
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Oswald:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+ 
+  <!-- SEO: структурированные данные -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "ДивитоТранс",
+    "description": "Грузоперевозки по всей России",
+    "areaServed": "RU",
+    "telephone": "+7-800-123-45-67"
+  }
+  </script>
+</head>
+<body>
+ 
+  <!-- ПРОГРЕСС ЧТЕНИЯ -->
+  <div class="read-bar" id="readBar"></div>
+ 
+  <!-- ПРЕЛОАДЕР -->
+  <div class="preloader hidden" id="preloader">
+    <div class="preloader-grid"></div>
+    <div class="preloader-truck">
+      <img src="track.png" alt="ДивитоТранс" />
+    </div>
+    <div class="preloader-text">ИНИЦИАЛИЗАЦИЯ <span class="num" id="preloaderPct">0</span>%</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+  </div>
+ 
+  <!-- НАВИГАЦИЯ -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo__mark">Д</span>
+      <span class="nav-logo__text">ДИВИТО<span>ТРАНС</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#coverage">География</a></li>
+      <li><a href="#process">Как работаем</a></li>
+      <li><a href="#calculator">Калькулятор</a></li>
+      <li><a href="#tracker">Отследить</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="live-dot"></span>
+        <span id="navClock">24/7 ON&nbsp;LINE</span>
+      </div>
+      <a href="#order" class="nav-cta">Заявка</a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+ 
+  <!-- ГЕРОЙ -->
+  <header class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-road">
+      <div class="road-line l1"></div>
+      <div class="road-line l2"></div>
+      <div class="road-line l3"></div>
+    </div>
+    <div class="hero-side">DIVITOTRANS · LOGISTICS · EST. 2009</div>
+ 
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span class="item">RU · ВСЯ СТРАНА</span>
+        <span class="sep">/</span>
+        <span class="item">85 РЕГИОНОВ</span>
+        <span class="sep">/</span>
+        <span class="item" id="heroFleet">ФЛОТ 500+</span>
+      </div>
+ 
+      <h1 class="hero-title">
+        <span class="line"><span>Грузы</span></span>
+        <span class="line"><span>в движении —</span></span>
+        <span class="line"><span><em>точно в срок</em></span></span>
+      </h1>
+ 
+      <div class="hero-bottom">
+        <p class="hero-sub">
+          Перевозим что угодно и куда угодно по России. Рассчитайте стоимость
+          по карте за минуту, оформите заявку и следите за грузом в реальном времени.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">Рассчитать <span class="arr"></span></a>
+          <a href="#order" class="btn btn-secondary">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="hero-truck">
+      <img src="track.png" alt="Грузовик ДивитоТранс" />
+    </div>
+ 
+    <div class="scroll-hint">
+      <span>Прокрутите</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </header>
+ 
+  <!-- БЕГУЩАЯ СТРОКА -->
+  <div class="marquee">
+    <div class="marquee-inner" id="marquee">
+      <span>Фургонные перевозки</span>
+      <span>Сборные грузы</span>
+      <span>Рефрижераторы</span>
+      <span>Негабарит</span>
+      <span><em>Срочная доставка</em></span>
+      <span>Международные</span>
+      <span>Складское хранение</span>
+      <span>GPS-мониторинг</span>
+    </div>
+  </div>
+ 
+  <!-- УСЛУГИ -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Что мы делаем</span>
+          <h2 class="h-display h2">Полный спектр<br>грузоперевозок</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">От одной коробки до негабаритного оборудования — подберём транспорт под любую задачу.</p>
+          <span class="eyebrow-num">[ 01 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="services-grid">
+        <article class="service service--featured">
+          <div class="service-num">S—01</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 60 60" fill="none"><rect x="4" y="16" width="36" height="28" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M40 24h10l6 8v12H40z" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="46" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="45" cy="46" r="5" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Фургонные перевозки</h3>
+          <p>Основное направление компании. Закрытые фургоны от 1,5 до 20 тонн, защита груза от погоды и пыли, перевозки по всей России с подачей машины от 2 часов.</p>
+          <div class="service-meta">
+            <span class="label">Тариф</span>
+            <span>от 8 000 ₽ / рейс</span>
+          </div>
+        </article>
+ 
+        <article class="service">
+          <div class="service-num">S—02</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 60 60" fill="none"><path d="M30 6 8 18v24l22 12 22-12V18L30 6z" stroke="currentColor" stroke-width="2.5"/><path d="M8 18l22 12 22-12M30 30v24" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Сборный груз</h3>
+          <p>Объединяем грузы нескольких отправителей — платите только за своё место.</p>
+          <div class="service-meta">
+            <span class="label">Тариф</span>
+            <span>от 1 200 ₽ / м³</span>
+          </div>
+        </article>
+ 
+        <article class="service">
+          <div class="service-num">S—03</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 60 60" fill="none"><rect x="8" y="12" width="44" height="36" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M30 12v36M8 24h44M8 36h44" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="18" r="2" fill="currentColor"/></svg>
+          </div>
+          <h3>Негабарит</h3>
+          <p>Тралы и спецтранспорт для тяжеловесных и крупногабаритных грузов с сопровождением.</p>
+          <div class="service-meta">
+            <span class="label">Тариф</span>
+            <span>индивидуально</span>
+          </div>
+        </article>
+ 
+        <article class="service">
+          <div class="service-num">S—04</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" stroke="currentColor" stroke-width="2.5"/><path d="M30 14v16l11 7" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Экспресс-доставка</h3>
+          <p>Срочные перевозки с гарантией сроков. Диспетчер на связи круглосуточно.</p>
+          <div class="service-meta">
+            <span class="label">Тариф</span>
+            <span>+30% к ставке</span>
+          </div>
+        </article>
+ 
+        <article class="service">
+          <div class="service-num">S—05</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 60 60" fill="none"><path d="M30 6c10 0 18 8 18 18 0 14-18 30-18 30S12 38 12 24c0-10 8-18 18-18z" stroke="currentColor" stroke-width="2.5"/><circle cx="30" cy="24" r="6" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Международные</h3>
+          <p>Доставка в СНГ, Европу и Азию. Таможенное оформление под ключ.</p>
+          <div class="service-meta">
+            <span class="label">Тариф</span>
+            <span>от 45 000 ₽</span>
+          </div>
+        </article>
+ 
+        <article class="service">
+          <div class="service-num">S—06</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 60 60" fill="none"><path d="M10 24 30 10l20 14v26H10z" stroke="currentColor" stroke-width="2.5"/><rect x="24" y="34" width="12" height="16" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Склад и хранение</h3>
+          <p>Охраняемый склад 5 000 м². Ответственное хранение, погрузка-разгрузка.</p>
+          <div class="service-meta">
+            <span class="label">Тариф</span>
+            <span>от 150 ₽ / м³ / сут</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ГЕОГРАФИЯ — ИНТЕРАКТИВНАЯ КАРТА -->
+  <section class="section coverage" id="coverage">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">География перевозок</span>
+          <h2 class="h-display h2">Работаем<br>по всей России</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">Наведите курсор на город, чтобы увидеть направления и тарифы. Жёлтые линии — действующие маршруты.</p>
+          <span class="eyebrow-num">[ 02 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="coverage-wrap">
+        <div class="coverage-info" id="coverageInfo">
+          <div class="ci-label">Выберите город на карте</div>
+          <div class="ci-city">— — —</div>
+          <div class="ci-row"><span>Статус</span><strong>Ожидание</strong></div>
+          <div class="ci-row"><span>Маршрутов</span><strong>—</strong></div>
+          <div class="ci-row"><span>Срок подачи</span><strong>—</strong></div>
+        </div>
+ 
+        <svg class="coverage-svg" id="coverageSvg" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Маршруты -->
+          <g id="routeLines">
+            <path class="route-line" d="M185 135 Q220 175 255 220" data-route="spb-msk"/>
+            <path class="route-line" d="M255 220 Q320 215 390 228" data-route="msk-kzn"/>
+            <path class="route-line" d="M255 220 Q275 290 295 350" data-route="msk-rostov"/>
+            <path class="route-line" d="M255 220 Q380 195 510 198" data-route="msk-ekb"/>
+            <path class="route-line" d="M390 228 Q450 205 510 198" data-route="kzn-ekb"/>
+            <path class="route-line" d="M510 198 Q620 215 730 250" data-route="ekb-nsk"/>
+            <path class="route-line" d="M730 250 Q780 230 830 232" data-route="nsk-krk"/>
+            <path class="route-line" d="M830 232 Q980 270 1125 358" data-route="krk-vlad"/>
+            <path class="route-line" d="M295 350 Q285 367 275 385" data-route="rostov-krd"/>
+            <path class="route-line" d="M390 228 Q400 250 410 270" data-route="kzn-smr"/>
+          </g>
+          <!-- Города -->
+          <g id="cityGroup"></g>
+        </svg>
+ 
+        <div class="coverage-legend">
+          <div class="ll-item"><span class="ll-dot"></span> Город-хаб</div>
+          <div class="ll-item"><span class="ll-dash"></span> Активный маршрут</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- КАК МЫ РАБОТАЕМ -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Процесс</span>
+          <h2 class="h-display h2">Пять шагов<br>до доставки</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">Прозрачная схема работы — вы знаете, что происходит с грузом на каждом этапе.</p>
+          <span class="eyebrow-num">[ 03 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="process-timeline" id="processTimeline">
+        <div class="process-step">
+          <div class="process-step__dot"></div>
+          <div class="process-step__num">Шаг 01</div>
+          <div class="process-step__title">Заявка</div>
+          <p class="process-step__desc">Оставляете заявку на сайте или по телефону. Менеджер перезванивает в течение 15 минут.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot"></div>
+          <div class="process-step__num">Шаг 02</div>
+          <div class="process-step__title">Расчёт</div>
+          <p class="process-step__desc">Согласовываем маршрут, тип транспорта и фиксируем итоговую стоимость без доплат.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot"></div>
+          <div class="process-step__num">Шаг 03</div>
+          <div class="process-step__title">Погрузка</div>
+          <p class="process-step__desc">Подаём машину в назначенное время. Бригада грузчиков по запросу, упаковка груза.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot"></div>
+          <div class="process-step__num">Шаг 04</div>
+          <div class="process-step__title">В пути</div>
+          <p class="process-step__desc">Груз едет под GPS-мониторингом. Вы отслеживаете статус по номеру заявки онлайн.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot"></div>
+          <div class="process-step__num">Шаг 05</div>
+          <div class="process-step__title">Доставка</div>
+          <p class="process-step__desc">Выгрузка по адресу, закрывающие документы и обратная связь о качестве сервиса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- КАЛЬКУЛЯТОР С ЯНДЕКС.КАРТАМИ -->
+  <section class="section calculator" id="calculator">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Онлайн-расчёт</span>
+          <h2 class="h-display h2">Калькулятор<br>по карте</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">Укажите точку отправления и назначения прямо на карте — стоимость рассчитается по реальному маршруту.</p>
+          <span class="eyebrow-num">[ 04 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="calc-wrap">
+        <div class="calc-form">
+          <div class="calc-block-label">
+            <span>Маршрут</span><span class="num">A → B</span>
+          </div>
+ 
+          <div class="calc-row">
+            <div class="calc-field">
+              <label>Точка отправления (A)</label>
+              <input type="text" id="calcFromInput" placeholder="Город, улица, дом" autocomplete="off" />
+            </div>
+            <button class="calc-swap" id="calcSwap" title="Поменять местами" type="button">⇄</button>
+            <div class="calc-field">
+              <label>Точка назначения (B)</label>
+              <input type="text" id="calcToInput" placeholder="Город, улица, дом" autocomplete="off" />
+            </div>
+          </div>
+ 
+          <!-- ЯНДЕКС КАРТА -->
+          <div class="calc-block-label">
+            <span>Карта маршрута</span><span class="num" id="mapHint">кликните, чтобы поставить точку</span>
+          </div>
+          <div id="calcMap" style="width:100%;height:340px;border:1px solid var(--line);border-radius:2px;margin-bottom:8px;background:var(--bg);"></div>
+          <div id="mapStatus" style="font-family:var(--f-mono);font-size:0.75rem;color:var(--ink-mute);letter-spacing:0.05em;margin-bottom:32px;">
+            РАССТОЯНИЕ: <span id="routeKm" style="color:var(--yellow)">—</span> ·
+            ВРЕМЯ В ПУТИ: <span id="routeDur" style="color:var(--yellow)">—</span>
+          </div>
+ 
+          <div class="calc-block-label">
+            <span>Тип транспорта</span><span class="num">04</span>
+          </div>
+          <div class="truck-types" id="truckTypes">
+            <div class="truck-type active" data-type="gazelle" data-rate="15" data-name="Газель">
+              <div class="tt-icon">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="9" width="18" height="13" rx="1" stroke="currentColor" stroke-width="2"/><path d="M20 13h6l4 5v4H20z" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="24" r="3" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="tt-name">Газель</div>
+              <div class="tt-cap">до 1.5 т</div>
+            </div>
+            <div class="truck-type" data-type="medium" data-rate="22" data-name="Средний">
+              <div class="tt-icon">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="7" width="20" height="15" rx="1" stroke="currentColor" stroke-width="2"/><path d="M22 12h5l3 6v4H22z" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="24" r="3" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="24" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="tt-name">Средний</div>
+              <div class="tt-cap">до 5 т</div>
+            </div>
+            <div class="truck-type" data-type="large" data-rate="30" data-name="Фура">
+              <div class="tt-icon">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="1" y="6" width="22" height="16" rx="1" stroke="currentColor" stroke-width="2"/><path d="M23 11h5l3 7v4H23z" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="24" r="3" stroke="currentColor" stroke-width="2"/><circle cx="26" cy="24" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="tt-name">Фура</div>
+              <div class="tt-cap">до 20 т</div>
+            </div>
+            <div class="truck-type" data-type="ref" data-rate="35" data-name="Рефрижератор">
+              <div class="tt-icon">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="7" width="20" height="15" rx="1" stroke="currentColor" stroke-width="2"/><path d="M22 12h5l3 6v4H22z" stroke="currentColor" stroke-width="2"/><path d="M8 11v7M5 14h6M12 18l-4-4-4 4" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="24" r="3" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="24" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="tt-name">Рефриж.</div>
+              <div class="tt-cap">до 10 т</div>
+            </div>
+          </div>
+ 
+          <div class="calc-block-label">
+            <span>Параметры груза</span><span class="num">05</span>
+          </div>
+          <div class="calc-row cols-3">
+            <div class="calc-field">
+              <label>Вес (кг)</label>
+              <input type="number" id="calcWeight" value="500" min="1" max="20000" />
+            </div>
+            <div class="calc-field">
+              <label>Объём (м³)</label>
+              <input type="number" id="calcVolume" value="2" min="0.1" max="120" />
+            </div>
+            <div class="calc-field">
+              <label>Доставка</label>
+              <select id="calcSpeed">
+                <option value="standard">Стандарт</option>
+                <option value="express">Экспресс (+30%)</option>
+                <option value="economy">Эконом (−15%)</option>
+              </select>
+            </div>
+          </div>
+ 
+          <div class="calc-options">
+            <label class="check-opt"><input type="checkbox" id="optInsurance" /> Страхование (+1%)</label>
+            <label class="check-opt"><input type="checkbox" id="optLoading" /> Грузчики (+3 000 ₽)</label>
+            <label class="check-opt"><input type="checkbox" id="optWrapping" /> Упаковка (+1 500 ₽)</label>
+          </div>
+ 
+          <button class="btn-calc" id="calcBtn" type="button">
+            <span class="pulse"></span> Рассчитать стоимость
+          </button>
+        </div>
+ 
+        <!-- РЕЗУЛЬТАТ -->
+        <aside class="calc-result">
+          <div class="calc-result__placeholder" id="calcPlaceholder">
+            <div class="icn">◷</div>
+            Постройте маршрут на карте<br>и нажмите «Рассчитать»
+          </div>
+ 
+          <div class="calc-result__data hidden" id="calcData">
+            <div class="route-mini">
+              <svg viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg">
+                <text x="6" y="14" class="label" id="rmFrom">A</text>
+                <text x="274" y="14" class="label" text-anchor="end" id="rmTo">B</text>
+                <path class="route-path" d="M12 38 Q140 8 268 38" />
+                <circle class="city-pt" cx="12" cy="38" r="5" />
+                <circle class="city-pt" cx="268" cy="38" r="5" />
+                <text x="12" y="56" class="label" text-anchor="middle">A</text>
+                <text x="268" y="56" class="label" text-anchor="middle">B</text>
+              </svg>
+            </div>
+ 
+            <div class="result-price-block">
+              <div class="lbl">Предварительная стоимость</div>
+              <div class="result-price" id="resultPrice">0 ₽</div>
+              <div class="result-range" id="resultRange"></div>
+            </div>
+ 
+            <div class="result-details">
+              <div class="result-row"><span>Расстояние</span><strong id="rDist">—</strong></div>
+              <div class="result-row"><span>Транспорт</span><strong id="rTruck">—</strong></div>
+              <div class="result-row"><span>Срок</span><strong id="rTime">—</strong></div>
+              <div class="result-row"><span>Тип</span><strong id="rType">—</strong></div>
+            </div>
+ 
+            <div class="breakdown">
+              <div class="breakdown-label">Структура стоимости</div>
+              <div class="breakdown-item">
+                <div class="breakdown-row"><span>Перевозка</span><span id="bdBase">—</span></div>
+                <div class="breakdown-bar"><div class="breakdown-fill" id="bdBaseBar"></div></div>
+              </div>
+              <div class="breakdown-item">
+                <div class="breakdown-row"><span>Доп. услуги</span><span id="bdExtra">—</span></div>
+                <div class="breakdown-bar"><div class="breakdown-fill extras" id="bdExtraBar"></div></div>
+              </div>
+              <div class="breakdown-item">
+                <div class="breakdown-row"><span>Страховка</span><span id="bdIns">—</span></div>
+                <div class="breakdown-bar"><div class="breakdown-fill insurance" id="bdInsBar"></div></div>
+              </div>
+            </div>
+ 
+            <button class="btn-order-from-calc" id="orderFromCalc" type="button">
+              Оформить эту перевозку <span class="arr"></span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- СТАТИСТИКА -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-num="01">
+          <div class="stat-num"><span data-target="15">0</span><span class="unit">лет</span></div>
+          <div class="stat-label">на рынке</div>
+        </div>
+        <div class="stat-item" data-num="02">
+          <div class="stat-num"><span data-target="500">0</span><span class="unit">машин</span></div>
+          <div class="stat-label">собственный флот</div>
+        </div>
+        <div class="stat-item" data-num="03">
+          <div class="stat-num"><span data-target="47000">0</span></div>
+          <div class="stat-label">выполнено рейсов</div>
+        </div>
+        <div class="stat-item" data-num="04">
+          <div class="stat-num"><span data-target="98">0</span><span class="unit">%</span></div>
+          <div class="stat-label">довольных клиентов</div>
+        </div>
+      </div>
+ 
+      <div class="live-shipments">
+        <div class="live-shipments__left">
+          <span class="live-shipments__indicator"></span>
+          <span class="live-shipments__label">Сейчас в пути</span>
+          <span class="live-shipments__num" id="liveShipments">127</span>
+          <span class="live-shipments__label">машин</span>
+        </div>
+        <div class="live-shipments__right">данные обновляются в реальном времени</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ОТСЛЕЖИВАНИЕ ЗАЯВКИ -->
+  <section class="section tracker" id="tracker">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Отслеживание</span>
+          <h2 class="h-display h2">Где мой<br>груз?</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">Введите номер заявки — покажем текущий статус и этап доставки.</p>
+          <span class="eyebrow-num">[ 05 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="tracker-wrap">
+        <div class="tracker-form-wrap">
+          <div class="tracker-form">
+            <div class="tracker-input-row">
+              <input type="text" id="trackInput" placeholder="Например: 001" />
+              <button id="trackBtn" type="button">Найти</button>
+            </div>
+            <div class="tracker-hint">
+              Номер заявки указан в SMS и письме после оформления. Формат: <b>001</b>, <b>002</b>...
+            </div>
+          </div>
+ 
+          <div class="tracker-result" id="trackerResult">
+            <div class="tracker-result__header">
+              <div class="tracker-result__id">ЗАЯВКА <span id="trkId">#000</span></div>
+              <span class="tracker-status-pill" id="trkPill">—</span>
+            </div>
+ 
+            <div class="tracker-progress" id="trkProgress">
+              <div class="tracker-step"><div class="tracker-step__name">Принята</div></div>
+              <div class="tracker-step"><div class="tracker-step__name">В работе</div></div>
+              <div class="tracker-step"><div class="tracker-step__name">Доставлена</div></div>
+            </div>
+ 
+            <div class="tracker-info-list">
+              <div class="tracker-info-item"><span class="k">Клиент</span><span class="v" id="trkName">—</span></div>
+              <div class="tracker-info-item"><span class="k">Маршрут</span><span class="v" id="trkRoute">—</span></div>
+              <div class="tracker-info-item"><span class="k">Дата отправки</span><span class="v" id="trkDate">—</span></div>
+              <div class="tracker-info-item"><span class="k">Создана</span><span class="v" id="trkCreated">—</span></div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="tracker-visual">
+          <h3>Полный контроль <em>в реальном времени</em></h3>
+          <p>Каждая машина оснащена GPS-трекером. Вы видите статус груза без звонков диспетчеру — прямо на сайте.</p>
+          <ul>
+            <li>GPS-мониторинг 24/7 по всему маршруту</li>
+            <li>SMS-уведомления при смене статуса</li>
+            <li>Фотоотчёт при погрузке и выгрузке</li>
+            <li>Прямая связь с водителем</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ОТЗЫВЫ -->
+  <section class="section testimonials" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Отзывы клиентов</span>
+          <h2 class="h-display h2">Нам<br>доверяют</h2>
+        </div>
+        <div class="section-head__right">
+          <div class="t-controls">
+            <button class="t-btn" id="tPrev" aria-label="Назад">←</button>
+            <span class="t-progress"><b id="tCurrent">1</b> / <span id="tTotal">6</span></span>
+            <button class="t-btn" id="tNext" aria-label="Вперёд">→</button>
+          </div>
+          <span class="eyebrow-num" style="display:block;margin-top:16px">[ 06 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div style="overflow:hidden">
+        <div class="t-track" id="tTrack">
+          <article class="t-card">
+            <div class="t-card__rating">★★★★★</div>
+            <p class="t-card__quote">Возим продукцию по 12 регионам уже третий год. Ни одной задержки, ни одного повреждённого паллета. Диспетчеры всегда на связи.</p>
+            <div class="t-card__author">
+              <div class="t-card__avatar">АК</div>
+              <div class="t-card__meta">
+                <span class="t-card__name">Алексей Корнеев</span>
+                <span class="t-card__company">ООО «ПродМаркет»</span>
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <div class="t-card__rating">★★★★★</div>
+            <p class="t-card__quote">Переезжали офисом из Москвы в Казань. Упаковали всё, погрузили, привезли точно в срок. Цена не изменилась ни на рубль.</p>
+            <div class="t-card__author">
+              <div class="t-card__avatar">МС</div>
+              <div class="t-card__meta">
+                <span class="t-card__name">Мария Соколова</span>
+                <span class="t-card__company">IT-компания «Девлайн»</span>
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <div class="t-card__rating">★★★★★</div>
+            <p class="t-card__quote">Заказывали рефрижератор для перевозки молочной продукции. Температурный режим соблюдён идеально, груз прибыл свежим.</p>
+            <div class="t-card__author">
+              <div class="t-card__avatar">ДВ</div>
+              <div class="t-card__meta">
+                <span class="t-card__name">Дмитрий Власов</span>
+                <span class="t-card__company">Фермерское хозяйство</span>
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <div class="t-card__rating">★★★★★</div>
+            <p class="t-card__quote">Срочно нужно было доставить оборудование в Новосибирск. Машину подали через 2 часа, груз пришёл на день раньше срока.</p>
+            <div class="t-card__author">
+              <div class="t-card__avatar">ОП</div>
+              <div class="t-card__meta">
+                <span class="t-card__name">Ольга Петрова</span>
+                <span class="t-card__company">«ТехноСтрой»</span>
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <div class="t-card__rating">★★★★★</div>
+            <p class="t-card__quote">Отслеживание заявки на сайте — удобнейшая вещь. Не нужно звонить и уточнять, всё видно онлайн. Рекомендую.</p>
+            <div class="t-card__author">
+              <div class="t-card__avatar">ИГ</div>
+              <div class="t-card__meta">
+                <span class="t-card__name">Игорь Гусев</span>
+                <span class="t-card__company">ИП Гусев</span>
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <div class="t-card__rating">★★★★★</div>
+            <p class="t-card__quote">Негабаритный станок везли из Екатеринбурга. Сложный груз, но команда справилась на отлично — с сопровождением и всеми разрешениями.</p>
+            <div class="t-card__author">
+              <div class="t-card__avatar">СН</div>
+              <div class="t-card__meta">
+                <span class="t-card__name">Сергей Наумов</span>
+                <span class="t-card__company">Завод «Уралмаш-Деталь»</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Частые вопросы</span>
+          <h2 class="h-display h2">Что нужно<br>знать</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">Не нашли ответ? Позвоните нам — менеджер подробно проконсультирует.</p>
+          <span class="eyebrow-num">[ 07 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span class="qnum">01</span>
+            <span class="qtext">Как рассчитывается стоимость перевозки?</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Стоимость зависит от расстояния по реальному маршруту, типа транспорта, веса и объёма груза, срочности и дополнительных услуг. Используйте калькулятор на сайте — он считает по карте. Итоговая цена фиксируется в договоре и не меняется.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span class="qnum">02</span>
+            <span class="qtext">Как быстро подаётся машина?</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner"><p>В крупных городах машину можно подать в течение 2 часов после подтверждения заявки. В стандартном режиме подача согласовывается на удобную вам дату и время.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span class="qnum">03</span>
+            <span class="qtext">Страхуется ли груз?</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Да. Страхование груза доступно как дополнительная опция (1% от стоимости перевозки). При повреждении или утрате по нашей вине компенсация выплачивается в полном объёме согласно договору.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span class="qnum">04</span>
+            <span class="qtext">Можно ли отследить груз в пути?</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Конечно. Каждая машина оснащена GPS-трекером. После оформления заявки вы получаете её номер и можете отслеживать статус доставки прямо на сайте в разделе «Отследить».</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span class="qnum">05</span>
+            <span class="qtext">Какие документы вы предоставляете?</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Полный пакет закрывающих документов: договор-заявку, транспортную накладную, акт выполненных работ и счёт-фактуру. Для юридических лиц работаем с НДС.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span class="qnum">06</span>
+            <span class="qtext">Перевозите ли вы за пределы России?</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Да, осуществляем международные перевозки в страны СНГ, Европу и Азию. Берём на себя таможенное оформление и сопровождение груза на всём маршруте.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ФОРМА ЗАЯВКИ -->
+  <section class="section order-section" id="order">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="eyebrow">Оформление</span>
+          <h2 class="h-display h2">Оставить<br>заявку</h2>
+        </div>
+        <div class="section-head__right">
+          <p class="lede">Заполните форму — менеджер свяжется с вами в течение 15 минут и зафиксирует стоимость.</p>
+          <span class="eyebrow-num">[ 08 / 09 ]</span>
+        </div>
+      </div>
+ 
+      <div class="order-wrap">
+        <div class="order-form-wrap">
+          <form class="order-form" id="orderForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Ваше имя *</label>
+                <input type="text" id="clientName" placeholder="Иван Петров" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="clientPhone">Телефон *</label>
+                <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientEmail">Email</label>
+                <input type="email" id="clientEmail" placeholder="mail@example.com" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="clientCompany">Компания</label>
+                <input type="text" id="clientCompany" placeholder="ООО «Ромашка»" autocomplete="organization" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="orderFrom">Откуда *</label>
+                <input type="text" id="orderFrom" placeholder="Москва, ул. Ленина 1" />
+              </div>
+              <div class="form-group">
+                <label for="orderTo">Куда *</label>
+                <input type="text" id="orderTo" placeholder="Санкт-Петербург, Невский 10" />
+              </div>
+            </div>
+            <div class="form-row triple">
+              <div class="form-group">
+                <label for="orderWeight">Вес (кг)</label>
+                <input type="number" id="orderWeight" placeholder="1000" min="1" />
+              </div>
+              <div class="form-group">
+                <label for="orderVolume">Объём (м³)</label>
+                <input type="number" id="orderVolume" placeholder="5" min="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="orderDate">Дата отправки</label>
+                <input type="date" id="orderDate" />
+              </div>
+            </div>
+            <div class="form-group full">
+              <label for="orderDesc">Описание груза</label>
+              <textarea id="orderDesc" rows="3" placeholder="Тип груза, особые условия транспортировки..."></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="check-opt" style="font-size:0.88rem">
+                <input type="checkbox" id="agreeTerms" /> Согласен на обработку персональных данных
+              </label>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-text">Отправить заявку</span>
+              <span class="arr"></span>
+            </button>
+          </form>
+ 
+          <div class="form-success hidden" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <h3>Заявка принята</h3>
+            <p>Номер вашей заявки: <strong id="newOrderId" style="color:var(--yellow)">—</strong><br>Менеджер перезвонит в течение 15 минут.</p>
+            <button class="btn btn-secondary" id="newOrderBtn" type="button">Новая заявка</button>
+          </div>
+        </div>
+ 
+        <div class="order-info">
+          <div class="info-card highlight">
+            <div class="info-card__icon">🎁</div>
+            <h4>Скидка 10%</h4>
+            <p>Для новых клиентов на первую перевозку</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card__icon">📞</div>
+            <h4>Звоните</h4>
+            <a href="tel:+78001234567">8 800 123-45-67</a>
+            <p>Бесплатно, круглосуточно</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card__icon">✉️</div>
+            <h4>Пишите</h4>
+            <a href="mailto:info@divitotrans.ru">info@divitotrans.ru</a>
+            <p>Ответим в течение часа</p>
+          </div>
+          <div class="guarantee-block">
+            <h4>Наши гарантии</h4>
+            <ul>
+              <li>Фиксированная цена без доплат</li>
+              <li>Страхование груза</li>
+              <li>GPS-мониторинг 24/7</li>
+              <li>Полный пакет документов</li>
+              <li>Возврат средств при задержке</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>ДИВИТО<span>ТРАНС</span></h3>
+          <p>Надёжные грузоперевозки по всей России с 2009 года.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" rel="noopener noreferrer" aria-label="ВКонтакте">VK</a>
+            <a href="#" class="social-link" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+            <a href="#" class="social-link" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Услуги</h5>
+          <a href="#services">Фургонные перевозки</a>
+          <a href="#services">Сборные грузы</a>
+          <a href="#services">Негабарит</a>
+          <a href="#services">Международные</a>
+        </div>
+        <div class="footer-col">
+          <h5>Сервис</h5>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#tracker">Отследить груз</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#order">Оставить заявку</a>
+        </div>
+        <div class="footer-col">
+          <h5>Контакты</h5>
+          <a href="tel:+78001234567" class="mono">8 800 123-45-67</a>
+          <a href="mailto:info@divitotrans.ru">info@divitotrans.ru</a>
+          <p>Москва, ул. Логистическая, 7</p>
+          <p>Круглосуточно</p>
+        </div>
+      </div>
+ 
+      <div class="footer-bottom">
+        <span>© 2025 ДивитоТранс · Все права защищены</span>
+        <div>
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Договор оферты</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+ 
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+
+  <!-- ЯНДЕКС.КАРТЫ API — ЗАМЕНИ apikey НА СВОЙ КЛЮЧ -->
+  <!-- Получить ключ: https://developer.tech.yandex.ru/services/ (JavaScript API и HTTP Геокодер) -->
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=e66df273-7d17-4543-a7e0-1a30de952049&lang=ru_RU"></script>
+  <script src="script.js"></script>
+</body>
+</html>
